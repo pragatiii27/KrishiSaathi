@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 84%, 4.9%);
+  --muted: hsl(210, 40%, 98%);
+  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222, 84%, 4.9%);
+  --border: hsl(214.3, 31.8%, 91.4%);
+  --input: hsl(214.3, 31.8%, 91.4%);
+  --primary: hsl(142, 70%, 45%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222.2, 84%, 4.9%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222.2, 84%, 4.9%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(142, 70%, 45%);
+  --radius: 0.75rem;
+  
+  /* Enhanced green/grey agricultural palette */
+  --primary-green: hsl(142, 70%, 45%);
+  --green-50: hsl(142, 51%, 96%);
+  --green-100: hsl(142, 51%, 91%);
+  --green-200: hsl(142, 51%, 82%);
+  --green-300: hsl(142, 51%, 68%);
+  --green-400: hsl(142, 70%, 56%);
+  --green-500: hsl(142, 70%, 45%);
+  --green-600: hsl(142, 76%, 36%);
+  --green-700: hsl(142, 72%, 29%);
+  --green-800: hsl(142, 69%, 24%);
+  --green-900: hsl(142, 66%, 19%);
+  
+  --grey-25: hsl(210, 40%, 99%);
+  --grey-50: hsl(210, 40%, 98%);
+  --grey-100: hsl(210, 40%, 96%);
+  --grey-200: hsl(214, 32%, 91%);
+  --grey-300: hsl(213, 27%, 84%);
+  --grey-400: hsl(215, 20%, 65%);
+  --grey-500: hsl(215, 16%, 47%);
+  --grey-600: hsl(215, 19%, 35%);
+  --grey-700: hsl(215, 25%, 27%);
+  --grey-800: hsl(215, 28%, 17%);
+  --grey-900: hsl(220, 26%, 14%);
+  
+  /* Agricultural theme colors */
+  --earth-brown: hsl(30, 67%, 45%);
+  --soil-dark: hsl(25, 52%, 25%);
+  --leaf-green: hsl(120, 60%, 35%);
+  --harvest-gold: hsl(45, 85%, 65%);
+}
+
+.dark {
+  --background: hsl(222.2, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217.2, 32.6%, 17.5%);
+  --muted-foreground: hsl(215, 20.2%, 65.1%);
+  --popover: hsl(222.2, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(222.2, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217.2, 32.6%, 17.5%);
+  --input: hsl(217.2, 32.6%, 17.5%);
+  --primary: hsl(142, 70%, 45%);
+  --primary-foreground: hsl(222.2, 84%, 4.9%);
+  --secondary: hsl(217.2, 32.6%, 17.5%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(217.2, 32.6%, 17.5%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(142, 70%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Primary Green Variants */
+  .primary-green {
+    @apply text-[color:var(--primary-green)];
+  }
+  
+  .bg-primary-green {
+    @apply bg-[color:var(--primary-green)];
+  }
+  
+  .border-primary-green {
+    @apply border-[color:var(--primary-green)];
+  }
+  
+  /* Green Scale */
+  .text-green-50 { @apply text-[color:var(--green-50)]; }
+  .bg-green-50 { @apply bg-[color:var(--green-50)]; }
+  .text-green-100 { @apply text-[color:var(--green-100)]; }
+  .bg-green-100 { @apply bg-[color:var(--green-100)]; }
+  .text-green-200 { @apply text-[color:var(--green-200)]; }
+  .bg-green-200 { @apply bg-[color:var(--green-200)]; }
+  .text-green-300 { @apply text-[color:var(--green-300)]; }
+  .bg-green-300 { @apply bg-[color:var(--green-300)]; }
+  .text-green-400 { @apply text-[color:var(--green-400)]; }
+  .bg-green-400 { @apply bg-[color:var(--green-400)]; }
+  .text-green-500 { @apply text-[color:var(--green-500)]; }
+  .bg-green-500 { @apply bg-[color:var(--green-500)]; }
+  .text-green-600 { @apply text-[color:var(--green-600)]; }
+  .bg-green-600 { @apply bg-[color:var(--green-600)]; }
+  .text-green-700 { @apply text-[color:var(--green-700)]; }
+  .bg-green-700 { @apply bg-[color:var(--green-700)]; }
+  .text-green-800 { @apply text-[color:var(--green-800)]; }
+  .bg-green-800 { @apply bg-[color:var(--green-800)]; }
+  .text-green-900 { @apply text-[color:var(--green-900)]; }
+  .bg-green-900 { @apply bg-[color:var(--green-900)]; }
+  
+  /* Grey Scale */
+  .text-grey-25 { @apply text-[color:var(--grey-25)]; }
+  .bg-grey-25 { @apply bg-[color:var(--grey-25)]; }
+  .text-grey-50 { @apply text-[color:var(--grey-50)]; }
+  .bg-grey-50 { @apply bg-[color:var(--grey-50)]; }
+  .text-grey-100 { @apply text-[color:var(--grey-100)]; }
+  .bg-grey-100 { @apply bg-[color:var(--grey-100)]; }
+  .text-grey-200 { @apply text-[color:var(--grey-200)]; }
+  .bg-grey-200 { @apply bg-[color:var(--grey-200)]; }
+  .text-grey-300 { @apply text-[color:var(--grey-300)]; }
+  .bg-grey-300 { @apply bg-[color:var(--grey-300)]; }
+  .text-grey-400 { @apply text-[color:var(--grey-400)]; }
+  .bg-grey-400 { @apply bg-[color:var(--grey-400)]; }
+  .text-grey-500 { @apply text-[color:var(--grey-500)]; }
+  .bg-grey-500 { @apply bg-[color:var(--grey-500)]; }
+  .text-grey-600 { @apply text-[color:var(--grey-600)]; }
+  .bg-grey-600 { @apply bg-[color:var(--grey-600)]; }
+  .text-grey-700 { @apply text-[color:var(--grey-700)]; }
+  .bg-grey-700 { @apply bg-[color:var(--grey-700)]; }
+  .text-grey-800 { @apply text-[color:var(--grey-800)]; }
+  .bg-grey-800 { @apply bg-[color:var(--grey-800)]; }
+  .text-grey-900 { @apply text-[color:var(--grey-900)]; }
+  .bg-grey-900 { @apply bg-[color:var(--grey-900)]; }
+  
+  /* Agricultural Theme Colors */
+  .text-earth-brown { @apply text-[color:var(--earth-brown)]; }
+  .bg-earth-brown { @apply bg-[color:var(--earth-brown)]; }
+  .text-soil-dark { @apply text-[color:var(--soil-dark)]; }
+  .bg-soil-dark { @apply bg-[color:var(--soil-dark)]; }
+  .text-leaf-green { @apply text-[color:var(--leaf-green)]; }
+  .bg-leaf-green { @apply bg-[color:var(--leaf-green)]; }
+  .text-harvest-gold { @apply text-[color:var(--harvest-gold)]; }
+  .bg-harvest-gold { @apply bg-[color:var(--harvest-gold)]; }
+  
+  /* Custom Backgrounds and Effects */
+  .farmer-bg {
+    background-image: url('https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&sat=-100');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .farmer-bg-2 {
+    background-image: url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&sat=-100');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .farmer-bg-3 {
+    background-image: url('https://images.unsplash.com/photo-1566024164372-92ec4eec8b3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&sat=-100');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .green-gradient {
+    background: linear-gradient(135deg, var(--green-500) 0%, var(--green-700) 100%);
+  }
+  
+  .grey-gradient {
+    background: linear-gradient(135deg, var(--grey-100) 0%, var(--grey-300) 100%);
+  }
+  
+  .agricultural-gradient {
+    background: linear-gradient(135deg, var(--green-600) 0%, var(--earth-brown) 50%, var(--green-800) 100%);
+  }
+  
+  /* Enhanced shadows and borders */
+  .shadow-green {
+    box-shadow: 0 10px 25px -3px rgba(34, 197, 94, 0.1), 0 4px 6px -2px rgba(34, 197, 94, 0.05);
+  }
+  
+  .shadow-green-lg {
+    box-shadow: 0 25px 50px -12px rgba(34, 197, 94, 0.25);
+  }
+  
+  .border-green-glow {
+    border: 2px solid var(--green-500);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+  }
+  
+  /* Animations */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .pulse-green {
+    animation: pulse-green 2s infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes pulse-green {
+    0%, 100% { 
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+    }
+  }
+}
