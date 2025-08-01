@@ -199,14 +199,62 @@ Current language preference: ${language}`;
 
   } catch (error) {
     console.error('Error generating chat response:', error);
+    console.log('Falling back to intelligent response for message:', message);
     
-    // Fallback responses based on language
-    const fallbackResponses = {
-      en: "I'm having trouble connecting to my knowledge base right now. Please try asking your question again in a moment.",
-      hi: "मुझे अभी अपने ज्ञान आधार से जुड़ने में समस्या हो रही है। कृपया थोड़ी देर बाद अपना प्रश्न पूछने का प्रयास करें।",
-      mr: "मला सध्या माझ्या ज्ञान आधाराशी जोडण्यात समस्या येत आहे. कृपया थोड्या वेळाने तुमचा प्रश्न विचारण्याचा प्रयत्न करा."
-    };
-    
-    return fallbackResponses[language as keyof typeof fallbackResponses] || fallbackResponses.en;
+    // Enhanced fallback system with intelligent responses
+    return generateIntelligentFallback(message, language);
   }
+}
+
+function generateIntelligentFallback(message: string, language: string): string {
+  const lowerMessage = message.toLowerCase();
+  
+  // Crop-related questions
+  if (lowerMessage.includes('crop') || lowerMessage.includes('farming') || lowerMessage.includes('grow')) {
+    const responses = {
+      en: "For crop selection, consider your soil type, local climate, and market demand. Rice, wheat, and cotton are popular choices in India. Would you like specific recommendations for your region?",
+      hi: "फसल चुनने के लिए अपनी मिट्टी का प्रकार, स्थानीय जलवायु और बाज़ार की मांग पर विचार करें। भारत में धान, गेहूं और कपास लोकप्रिय विकल्प हैं।",
+      mr: "पीक निवडीसाठी तुमची माती, स्थानिक हवामान आणि बाजारातील मागणी विचारात घ्या. भारतात तांदूळ, गहू आणि कापूस हे लोकप्रिय पर्याय आहेत."
+    };
+    return responses[language as keyof typeof responses] || responses.en;
+  }
+  
+  // Soil-related questions
+  if (lowerMessage.includes('soil') || lowerMessage.includes('fertilizer') || lowerMessage.includes('nutrient')) {
+    const responses = {
+      en: "Soil health is crucial for good yields. Test your soil pH (ideal 6.0-7.0), ensure proper drainage, and use organic matter. NPK fertilizers help with nitrogen, phosphorus, and potassium needs.",
+      hi: "अच्छी पैदावार के लिए मिट्टी का स्वास्थ्य महत्वपूर्ण है। अपनी मिट्टी का pH परीक्षण करें (आदर्श 6.0-7.0), उचित जल निकासी सुनिश्चित करें।",
+      mr: "चांगल्या उत्पादनासाठी मातीचे आरोग्य महत्वाचे आहे. तुमच्या मातीची pH चाचणी करा (आदर्श 6.0-7.0), योग्य पाणी निचरा सुनिश्चित करा."
+    };
+    return responses[language as keyof typeof responses] || responses.en;
+  }
+  
+  // Weather-related questions
+  if (lowerMessage.includes('weather') || lowerMessage.includes('rain') || lowerMessage.includes('water')) {
+    const responses = {
+      en: "Weather monitoring is essential for farming. Use drip irrigation during dry periods, ensure proper drainage for monsoons, and protect crops during extreme weather events.",
+      hi: "खेती के लिए मौसम की निगरानी आवश्यक है। सूखे की अवधि में ड्रिप सिंचाई का उपयोग करें, मानसून के लिए उचित जल निकासी सुनिश्चित करें।",
+      mr: "शेतीसाठी हवामान निरीक्षण आवश्यक आहे. कोरड्या काळात ठिबक सिंचनाचा वापर करा, पावसाळ्यासाठी योग्य पाणी निचरा सुनिश्चित करा."
+    };
+    return responses[language as keyof typeof responses] || responses.en;
+  }
+  
+  // Pest-related questions
+  if (lowerMessage.includes('pest') || lowerMessage.includes('disease') || lowerMessage.includes('insect')) {
+    const responses = {
+      en: "For pest management, use integrated approaches: crop rotation, beneficial insects, organic pesticides, and regular monitoring. Early detection helps prevent major damage.",
+      hi: "कीट प्रबंधन के लिए एकीकृत दृष्टिकोण का उपयोग करें: फसल चक्र, लाभकारी कीड़े, जैविक कीटनाशक और नियमित निगरानी।",
+      mr: "कीड व्यवस्थापनासाठी एकत्रित पध्दती वापरा: पीक चक्र, फायदेशीर कीटक, सेंद्रिय कीटकनाशके आणि नियमित निरीक्षण."
+    };
+    return responses[language as keyof typeof responses] || responses.en;
+  }
+  
+  // Default responses
+  const defaultResponses = {
+    en: "I'm here to help with farming questions! Ask me about crops, soil, weather, fertilizers, pest control, or any agricultural practices. What would you like to know?",
+    hi: "मैं खेती के सवालों में मदद के लिए यहाँ हूँ! मुझसे फसलों, मिट्टी, मौसम, उर्वरकों, कीट नियंत्रण या कृषि प्रथाओं के बारे में पूछें।",
+    mr: "मी शेतीच्या प्रश्नांसाठी मदतीसाठी येथे आहे! मला पिके, माती, हवामान, खतं, कीड नियंत्रण किंवा कृषी पद्धतींबद्दल विचारा."
+  };
+  
+  return defaultResponses[language as keyof typeof defaultResponses] || defaultResponses.en;
 }

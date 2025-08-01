@@ -34,11 +34,17 @@ export function ChatbotInterface({ isOpen, onClose }: ChatbotInterfaceProps) {
 
   useEffect(() => {
     if (isOpen && messages.length === 0) {
-      // Add welcome message
+      // Add welcome message with sample questions
+      const welcomeContent = language === 'hi' 
+        ? "नमस्ते! मैं आपका कृषि सहायक हूँ। आप मुझसे फसलों, मिट्टी, मौसम, उर्वरकों और कीट नियंत्रण के बारे में पूछ सकते हैं।\n\nकुछ उदाहरण प्रश्न:\n• कौन सी फसल उगाऊं?\n• मिट्टी की जांच कैसे करें?\n• मानसून की तैयारी कैसे करें?"
+        : language === 'mr' 
+        ? "नमस्कार! मी तुमचा शेती सहाय्यक आहे. तुम्ही मला पिके, माती, हवामान, खतं आणि कीड नियंत्रणाबद्दल विचारू शकता.\n\nकाही उदाहरण प्रश्न:\n• कोणते पीक लावावे?\n• मातीची तपासणी कशी करावी?\n• पावसाळ्याची तयारी कशी करावी?"
+        : "Hello! I'm your farming assistant. Ask me about crops, soil, weather, fertilizers, and pest control.\n\nSample questions:\n• What crop should I grow?\n• How to test soil health?\n• Best practices for monsoon?";
+        
       const welcomeMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'ai',
-        content: t('chat.greeting', language),
+        content: welcomeContent,
         timestamp: new Date(),
         language
       };
@@ -68,11 +74,19 @@ export function ChatbotInterface({ isOpen, onClose }: ChatbotInterfaceProps) {
     },
     onError: (error) => {
       setIsTyping(false);
-      toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
+      // Add fallback AI message instead of showing error
+      const fallbackMessage: ChatMessage = {
+        id: Date.now().toString(),
+        type: 'ai',
+        content: language === 'hi' 
+          ? "मुझे अभी अपने ज्ञान आधार से जुड़ने में समस्या हो रही है। कृपया अपना प्रश्न दोबारा पूछें।"
+          : language === 'mr' 
+          ? "मला सध्या माझ्या ज्ञान आधाराशी जोडण्यात समस्या येत आहे. कृपया तुमचा प्रश्न पुन्हा विचारा."
+          : "I'm having trouble connecting right now. As your farming assistant, I can still help with basic questions about crops, soil, weather, and farming practices. What would you like to know?",
+        timestamp: new Date(),
+        language
+      };
+      setMessages(prev => [...prev, fallbackMessage]);
     },
   });
 

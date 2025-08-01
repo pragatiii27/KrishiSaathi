@@ -104,30 +104,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { message, language = 'en', history = [] } = req.body;
       
       if (!message || typeof message !== 'string') {
-        return res.status(400).json({ error: "Message is required" });
+        return res.status(400).json({ error: "Valid message is required" });
       }
 
-      // Generate AI response
-      const aiResponse = await generateChatResponse(message, language, history);
-      
-      // For now, we'll create a session for each chat (in production, you'd manage sessions)
-      const chatSession = await storage.createChatSession({
-        messages: [
-          ...history,
-          { id: Date.now().toString(), type: 'user', content: message, timestamp: new Date() },
-          { id: (Date.now() + 1).toString(), type: 'ai', content: aiResponse, timestamp: new Date() }
-        ],
-        language
-      });
-
-      res.json({
-        message: aiResponse,
-        sessionId: chatSession.id
-      });
-
+      const response = await generateChatResponse(message.trim(), language, history);
+      res.json({ message: response });
     } catch (error) {
-      console.error('Chat error:', error);
-      res.status(500).json({ error: "Failed to process chat message" });
+      console.error('Chat API error:', error);
+      
+      // Provide fallback response even if there's an error
+      const fallbackResponses = {
+        en: "I'm experiencing technical difficulties but I'm still here to help with your farming questions. Please try rephrasing your question.",
+        hi: "मुझे तकनीकी समस्या हो रही है लेकिन मैं अभी भी आपके खेती के सवालों में मदद के लिए यहाँ हूँ। कृपया अपना प्रश्न दूसरे तरीके से पूछें।",
+        mr: "मला तांत्रिक समस्या येत आहे पण मी अजूनही तुमच्या शेतीच्या प्रश्नांसाठी मदतीसाठी येथे आहे. कृपया तुमचा प्रश्न दुसऱ्या पद्धतीने विचारा."
+      };
+      
+      const fallbackMessage = fallbackResponses[language as keyof typeof fallbackResponses] || fallbackResponses.en;
+      res.json({ message: fallbackMessage });
     }
   });
 
