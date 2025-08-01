@@ -13,11 +13,7 @@ import {
   TrendingUp, 
   MapPin, 
   AlertTriangle, 
-  University,
-  Twitter,
-  Facebook,
-  Instagram,
-  Youtube
+  University
 } from "lucide-react";
 
 export default function Home() {
@@ -227,12 +223,6 @@ export default function Home() {
               <p className="text-grey-300 mb-6 max-w-md">
                 AI-powered crop recommendation platform helping farmers make informed decisions for climate-resilient agriculture.
               </p>
-              <div className="flex space-x-4">
-                <Twitter className="text-grey-400 hover:text-primary-green transition-colors cursor-pointer h-6 w-6" />
-                <Facebook className="text-grey-400 hover:text-primary-green transition-colors cursor-pointer h-6 w-6" />
-                <Instagram className="text-grey-400 hover:text-primary-green transition-colors cursor-pointer h-6 w-6" />
-                <Youtube className="text-grey-400 hover:text-primary-green transition-colors cursor-pointer h-6 w-6" />
-              </div>
             </div>
             
             <div>
