@@ -110,33 +110,40 @@ export function ChatbotInterface({ isOpen, onClose }: ChatbotInterfaceProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-4xl h-[80vh] flex flex-col bg-grey-50">
-        {/* Chat Header */}
-        <CardHeader className="bg-gradient-to-r from-primary-green to-green-600 text-white rounded-t-lg">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-                <Bot className="text-primary-green h-6 w-6" />
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
+      <Card className="w-full max-w-5xl h-[85vh] flex flex-col glass-effect shadow-green-lg border-2 border-green-200/30 rounded-3xl overflow-hidden">
+        {/* Enhanced Chat Header with farmer background */}
+        <div className="relative">
+          <div className="absolute inset-0 farmer-bg-2 opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-green-700/95 to-green-600/95" />
+          <CardHeader className="relative z-10 text-white">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg">
+                  <Bot className="text-white h-7 w-7" />
+                </div>
+                <div>
+                  <CardTitle className="text-white font-bold text-xl">Farm AI Assistant</CardTitle>
+                  <p className="text-green-100 text-sm flex items-center">
+                    <span className="w-2 h-2 bg-green-300 rounded-full mr-2 animate-pulse"></span>
+                    Online • Responds in English, Hindi, Marathi
+                  </p>
+                </div>
               </div>
-              <div>
-                <CardTitle className="text-white font-semibold">Farm AI Assistant</CardTitle>
-                <p className="text-green-100 text-sm">Online • Responds in English, Hindi, Marathi</p>
-              </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={onClose}
+                className="text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 rounded-xl h-12 w-12 p-0 text-2xl font-bold"
+              >
+                ×
+              </Button>
             </div>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={onClose}
-              className="text-white hover:bg-white/20"
-            >
-              ×
-            </Button>
-          </div>
-        </CardHeader>
+          </CardHeader>
+        </div>
 
-        {/* Chat Messages */}
-        <CardContent className="flex-1 p-6 overflow-y-auto space-y-4">
+        {/* Enhanced Chat Messages */}
+        <CardContent className="flex-1 p-8 overflow-y-auto space-y-6 bg-gradient-to-b from-white/95 to-green-50/90">
           {messages.map((message) => (
             <div
               key={message.id}
@@ -144,18 +151,18 @@ export function ChatbotInterface({ isOpen, onClose }: ChatbotInterfaceProps) {
                 message.type === 'user' ? 'flex-row-reverse space-x-reverse' : ''
               }`}
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+              <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg ${
                 message.type === 'ai' 
-                  ? 'bg-primary-green text-white' 
-                  : 'bg-grey-400 text-white'
+                  ? 'bg-green-gradient text-white' 
+                  : 'bg-grey-gradient text-grey-800'
               }`}>
-                {message.type === 'ai' ? <Bot className="h-4 w-4" /> : <User className="h-4 w-4" />}
+                {message.type === 'ai' ? <Bot className="h-5 w-5" /> : <User className="h-5 w-5" />}
               </div>
               
-              <div className={`max-w-md rounded-2xl p-4 ${
+              <div className={`max-w-xl rounded-2xl p-6 shadow-md backdrop-blur-sm ${
                 message.type === 'ai'
-                  ? 'bg-white border border-grey-200 rounded-tl-sm'
-                  : 'bg-primary-green text-white rounded-tr-sm'
+                  ? 'bg-white/90 border border-green-200/50 rounded-tl-sm'
+                  : 'bg-green-gradient text-white rounded-tr-sm shadow-green'
               }`}>
                 <p className="whitespace-pre-line">{message.content}</p>
                 <p className={`text-xs mt-2 ${

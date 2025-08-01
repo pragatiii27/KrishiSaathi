@@ -55,24 +55,39 @@ export function RecommendationResults({ recommendations, aiAdvice }: Recommendat
   };
 
   return (
-    <section className="py-16 bg-grey-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-grey-800 mb-4">
+    <section className="relative py-20 overflow-hidden">
+      {/* Enhanced background with farmer image */}
+      <div className="absolute inset-0 farmer-bg-3 opacity-30" />
+      <div className="absolute inset-0 bg-gradient-to-br from-white/90 via-green-50/95 to-grey-50/90" />
+      
+      {/* Decorative elements */}
+      <div className="absolute top-20 left-10 w-32 h-32 bg-green-200/30 rounded-full blur-2xl" />
+      <div className="absolute bottom-16 right-8 w-24 h-24 bg-earth-brown/20 rounded-full blur-xl" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-grey-900 mb-6 tracking-tight">
             Your Personalized Crop Recommendations
           </h2>
-          <p className="text-lg text-grey-600">
-            Based on your soil data, weather patterns, and AI analysis
+          <p className="text-xl md:text-2xl text-grey-700 max-w-3xl mx-auto leading-relaxed font-light">
+            Based on your soil data, weather patterns, and advanced AI analysis
           </p>
+          <div className="mt-6 h-1 w-32 bg-green-gradient mx-auto rounded-full" />
         </div>
 
-        {/* Top 3 Crop Recommendations */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        {/* Enhanced Top 3 Crop Recommendations */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {recommendations.slice(0, 3).map((crop, index) => {
             const rank = getRankBadge(index);
             return (
-              <Card key={crop.crop} className="bg-white shadow-lg overflow-hidden border-grey-200 hover:shadow-xl transition-shadow">
-                <div className={`bg-gradient-to-r ${getGradientClass(index)} p-6 text-white`}>
+              <Card key={crop.crop} className="glass-effect shadow-green-lg border-2 border-green-200/30 overflow-hidden rounded-3xl hover:scale-105 transition-all duration-300">
+                <div className={`bg-gradient-to-r ${getGradientClass(index)} p-8 text-white relative`}>
+                  {/* Rank indicator with enhanced styling */}
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-white/20 text-white border-white/30 text-sm font-bold px-3 py-1">
+                      {rank.text}
+                    </Badge>
+                  </div>
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="text-xl font-bold">{crop.crop}</h3>
                     <Badge className={`${rank.color} text-white px-3 py-1 text-sm font-medium`}>
