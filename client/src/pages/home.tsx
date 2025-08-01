@@ -8,6 +8,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { t } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import { 
   Sprout, 
   TrendingUp, 
@@ -49,12 +50,20 @@ export default function Home() {
               <span className="text-sm text-grey-500">{t('nav.subtitle', language)}</span>
             </div>
             
-            <div className="flex items-center space-x-4">
+            <div className="hidden md:flex items-center space-x-6">
+              <Link href="/about" className="text-grey-600 hover:text-primary-green transition-colors">About</Link>
+              <Link href="/how-it-works" className="text-grey-600 hover:text-primary-green transition-colors">How It Works</Link>
+              <Link href="/success-stories" className="text-grey-600 hover:text-primary-green transition-colors">Success Stories</Link>
+              <Link href="/contact" className="text-grey-600 hover:text-primary-green transition-colors">Contact</Link>
+              <LanguageSwitcher />
+            </div>
+            
+            <div className="md:hidden flex items-center space-x-4">
               <LanguageSwitcher />
               <Button
                 variant="ghost"
                 size="sm"
-                className="md:hidden text-grey-500"
+                className="text-grey-500"
               >
                 ☰
               </Button>
@@ -228,27 +237,27 @@ export default function Home() {
             <div>
               <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">About Us</a></li>
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">How It Works</a></li>
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">Success Stories</a></li>
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">Contact Support</a></li>
+                <li><Link href="/about" className="text-grey-300 hover:text-primary-green transition-colors">About Us</Link></li>
+                <li><Link href="/how-it-works" className="text-grey-300 hover:text-primary-green transition-colors">How It Works</Link></li>
+                <li><Link href="/success-stories" className="text-grey-300 hover:text-primary-green transition-colors">Success Stories</Link></li>
+                <li><Link href="/contact" className="text-grey-300 hover:text-primary-green transition-colors">Contact Support</Link></li>
               </ul>
             </div>
             
             <div>
               <h4 className="text-lg font-semibold mb-4">Resources</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">Farming Guide</a></li>
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">Weather Updates</a></li>
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">Market Prices</a></li>
-                <li><a href="#" className="text-grey-300 hover:text-primary-green transition-colors">Govt. Schemes</a></li>
+                <li><Link href="/farming-guide" className="text-grey-300 hover:text-primary-green transition-colors">Farming Guide</Link></li>
+                <li><a href="#weather-section" className="text-grey-300 hover:text-primary-green transition-colors">Weather Updates</a></li>
+                <li><a href="#market-section" className="text-grey-300 hover:text-primary-green transition-colors">Market Prices</a></li>
+                <li><a href="#alerts-section" className="text-grey-300 hover:text-primary-green transition-colors">Govt. Schemes</a></li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-grey-700 mt-8 pt-8 text-center">
             <p className="text-grey-400">
-              &copy; 2024 CropAI - AI-Powered Agriculture Platform. Made with ❤️ for farmers.
+              &copy; 2025 CropAI - AI-Powered Agriculture Platform. Made with ❤️ for farmers.
             </p>
           </div>
         </div>
