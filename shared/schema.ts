@@ -89,11 +89,19 @@ export interface WeatherInfo {
   humidity: number;
   rainfall: number;
   windSpeed: number;
+  visibility?: number;
+  description?: string;
   forecast: Array<{
     day: string;
     temp: string;
     condition: string;
     icon: string;
+  }>;
+  alerts?: Array<{
+    title: string;
+    description: string;
+    severity: string;
+    time: string;
   }>;
 }
 

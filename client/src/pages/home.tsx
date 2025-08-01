@@ -4,17 +4,15 @@ import { FarmerInputForm } from "@/components/farmer-input-form";
 import { RecommendationResults } from "@/components/recommendation-results";
 import { ChatbotInterface } from "@/components/chatbot-interface";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { WeatherDashboard } from "@/components/weather-dashboard";
+import { InteractiveFarmResources } from "@/components/interactive-farm-resources";
 import { useLanguage } from "@/hooks/use-language";
 import { t } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { 
-  Sprout, 
-  TrendingUp, 
-  MapPin, 
-  AlertTriangle, 
-  University
+  Sprout
 } from "lucide-react";
 
 export default function Home() {
@@ -93,130 +91,33 @@ export default function Home() {
         </div>
       )}
 
-      {/* Additional Features Section */}
-      <section className="py-16 bg-grey-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Real-time Weather Dashboard */}
+      <section id="weather-section" className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-grey-800 mb-4">
-              Additional Farm Resources
+              Weather Dashboard & Forecasts
             </h2>
             <p className="text-lg text-grey-600">
-              Stay updated with market prices, government schemes, and farming tools
+              Real-time weather data, forecasts, and alerts for your farming location
             </p>
           </div>
+          <WeatherDashboard />
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Market Prices */}
-            <Card className="bg-white shadow-lg border-grey-200">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold text-grey-800 flex items-center justify-between">
-                  <div className="flex items-center">
-                    <TrendingUp className="text-primary-green mr-2 h-5 w-5" />
-                    Market Prices
-                  </div>
-                  <span className="text-sm text-grey-500 font-normal">Live</span>
-                </CardTitle>
-              </CardHeader>
-              
-              <CardContent className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-grey-50 rounded-lg">
-                  <span className="font-medium">Rice (Basmati)</span>
-                  <div className="text-right">
-                    <div className="text-lg font-bold text-primary-green">₹2,850/quintal</div>
-                    <div className="text-sm text-green-600">↗ +2.5%</div>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center p-3 bg-grey-50 rounded-lg">
-                  <span className="font-medium">Wheat</span>
-                  <div className="text-right">
-                    <div className="text-lg font-bold text-primary-green">₹2,125/quintal</div>
-                    <div className="text-sm text-red-600">↘ -1.2%</div>
-                  </div>
-                </div>
-                <div className="flex justify-between items-center p-3 bg-grey-50 rounded-lg">
-                  <span className="font-medium">Cotton</span>
-                  <div className="text-right">
-                    <div className="text-lg font-bold text-primary-green">₹6,200/quintal</div>
-                    <div className="text-sm text-green-600">↗ +0.8%</div>
-                  </div>
-                </div>
-                
-                <Button className="w-full bg-primary-green hover:bg-green-600 text-white">
-                  View All Prices
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Government Schemes */}
-            <Card className="bg-white shadow-lg border-grey-200">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold text-grey-800 flex items-center">
-                  <University className="text-primary-green mr-2 h-5 w-5" />
-                  Govt. Schemes
-                </CardTitle>
-              </CardHeader>
-              
-              <CardContent className="space-y-4">
-                <div className="border-l-4 border-primary-green pl-4 py-2">
-                  <h4 className="font-semibold text-grey-800">PM-KISAN</h4>
-                  <p className="text-sm text-grey-600">₹6,000 annual support for farmers</p>
-                  <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Active</span>
-                </div>
-                <div className="border-l-4 border-blue-500 pl-4 py-2">
-                  <h4 className="font-semibold text-grey-800">Crop Insurance</h4>
-                  <p className="text-sm text-grey-600">PMFBY scheme for crop protection</p>
-                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Available</span>
-                </div>
-                <div className="border-l-4 border-orange-500 pl-4 py-2">
-                  <h4 className="font-semibold text-grey-800">KCC Loan</h4>
-                  <p className="text-sm text-grey-600">Kisan Credit Card facility</p>
-                  <span className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full">Apply</span>
-                </div>
-                
-                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                  Explore Schemes
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Weather Alerts */}
-            <Card className="bg-white shadow-lg border-grey-200">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold text-grey-800 flex items-center">
-                  <AlertTriangle className="text-yellow-500 mr-2 h-5 w-5" />
-                  Weather Alerts
-                </CardTitle>
-              </CardHeader>
-              
-              <CardContent className="space-y-4">
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                  <div className="flex items-start space-x-3">
-                    <span className="text-yellow-600 mt-1">🌧️</span>
-                    <div>
-                      <h4 className="font-semibold text-yellow-800">Heavy Rain Alert</h4>
-                      <p className="text-sm text-yellow-700">Expected 50-80mm rainfall in next 24 hours</p>
-                      <p className="text-xs text-yellow-600 mt-1">2 hours ago</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                  <div className="flex items-start space-x-3">
-                    <span className="text-green-600 mt-1">🌡️</span>
-                    <div>
-                      <h4 className="font-semibold text-green-800">Optimal Temperature</h4>
-                      <p className="text-sm text-green-700">Perfect conditions for crop growth</p>
-                      <p className="text-xs text-green-600 mt-1">1 day ago</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <Button className="w-full bg-yellow-600 hover:bg-yellow-700 text-white">
-                  View All Alerts
-                </Button>
-              </CardContent>
-            </Card>
+      {/* Interactive Farm Resources */}
+      <section id="market-section" className="py-16 bg-grey-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-grey-800 mb-4">
+              Farm Resources & Market Intelligence
+            </h2>
+            <p className="text-lg text-grey-600">
+              Live market prices, government schemes, and important farming alerts
+            </p>
           </div>
+          <InteractiveFarmResources />
         </div>
       </section>
 
