@@ -4,6 +4,8 @@ KrishiSaathi helps a farmer decide **what to grow next**. You enter your locatio
 
 Everything is available in **English, हिन्दी and मराठी**, and there is a chat assistant for follow-up questions.
 
+<p align="center"><img src="docs/screenshots/home.jpg" width="100%" alt="KrishiSaathi home page"/></p>
+
 ## Features
 
 - **Crop recommendations** — three crops picked for your soil, season and location
@@ -12,6 +14,14 @@ Everything is available in **English, हिन्दी and मराठी**, 
 - **Farming chatbot** — ask follow-up questions about fertiliser, irrigation, pests and more
 - **Three languages** — switch between English, Hindi and Marathi at any time
 - **Guides** — farming guide, how it works, and farm resource pages
+
+## Screenshots
+
+| Farm details form | Farming assistant |
+|---|---|
+| <img src="docs/screenshots/form.jpg" alt="Form for location, soil values, previous crops and farm size"/> | <img src="docs/screenshots/chat.jpg" alt="Chat assistant with sample questions"/> |
+| **हिन्दी** | **मराठी** |
+| <img src="docs/screenshots/hi.jpg" alt="Home page in Hindi"/> | <img src="docs/screenshots/mr.jpg" alt="Home page in Marathi"/> |
 
 ## How it works
 
