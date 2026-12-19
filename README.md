@@ -4,6 +4,8 @@ KrishiSaathi helps a farmer decide **what to grow next**. You enter your locatio
 
 Everything is available in **English, हिन्दी and मराठी**, and there is a chat assistant for follow-up questions.
 
+**Live:** https://krishisaathi-jbro.onrender.com/ <sub>(free hosting — the first load can take up to a minute while the server wakes up)</sub>
+
 <p align="center"><img src="docs/screenshots/home.jpg" width="100%" alt="KrishiSaathi home page"/></p>
 
 ## Features
